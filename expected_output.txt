@@ -1,0 +1,115 @@
+EXPECTED OUTPUT: test_client.py
+
+=====================================
+
+the Progress Tracker uses predefined datasets. All counts, percentages, and error messages should remain consistent between runs.
+
+Test 1: Invalid Boolean value type
+
+Sent: {'check_data': [{'completed': True}, {'completed': True}, {'completed': 'True'}, {'completed': False}, {'completed': False}], 'check_name': 'completed', 'check_value': True}
+
+Expected: Invalid input due to mismatched value types.
+
+Got: ERROR: value type True at name completed in {'completed': 'True'} does not match type of check_value: <class 'bool'>.
+
+Test 2: Invalid string value type
+
+Sent: {'check_data': [{'check_string': 'pass'}, {'check_string': 'pass'}, {'check_string': 1}, {'check_string': 'fail'}, {'check_string': 'fail'}], 'check_name': 'check_string', 'check_value': 'pass'}
+
+Expected: Invalid input due to mismatched value types.
+
+Got: ERROR: value type 1 at name check_string in {'check_string': 1} does not match type of check_value: <class 'str'>.
+
+Test 3: Invalid dictionary key
+
+Sent: {'check_data': [{'completed': True}, {'completed': True}, {'check_string': 'pass'}, {'completed': False}, {'completed': False}], 'check_name': 'completed', 'check_value': True}
+
+Expected: Invalid input because the specified key is not present in every object.
+
+Got: ERROR: check_name completed not present in all objects.
+
+Test 4: Missing input
+
+Sent: {'check_data': [{'completed': True}, {'completed': True}, {'completed': True}, {'completed': False}, {'completed': False}], 'check_name': 'completed'}
+
+Expected: Invalid input because check_value is missing.
+
+Got: ERROR: Missing input.
+
+Test 5: Invalid list item
+
+Sent: {'check_data': [{'completed': True}, {'completed': True}, True, {'completed': False}, {'completed': False}], 'check_name': 'completed', 'check_value': True}
+
+Expected: Invalid input because one list item is not a dictionary.
+
+Got: ERROR: List item True is not a dictionary.
+
+Test 6: Invalid check_data
+
+Sent: {'check_data': 'Not a list', 'check_name': 'completed', 'check_value': True}
+
+Expected: Invalid input because check_data is not a list.
+
+Got: ERROR: invalid check_data. must be list.
+
+Test 7: Invalid check_name
+
+Sent: {'check_data': [{'completed': True}, {'completed': True}, {'completed': True}, {'completed': False}, {'completed': False}], 'check_name': True, 'check_value': True}
+
+Expected: Invalid input because check_name is not a string.
+
+Got: ERROR: invalid check_name. must be string.
+
+Test 8: Empty list
+
+Sent: {'check_data': [], 'check_name': 'completed', 'check_value': True}
+
+Expected: Invalid input because a percentage cannot be calculated from an empty list.
+
+Got: ERROR: check_data cannot be empty.
+
+Test 9: Valid Boolean data
+
+Sent: {'check_data': [{'completed': True}, {'completed': True}, {'completed': True}, {'completed': False}, {'completed': False}], 'check_name': 'completed', 'check_value': True}
+
+Expected: valid True, count 3, percentage 60.0.
+
+Got: Input valid. Count: 3. Percentage: 60.0%.
+
+Test 10: Valid string data
+
+Sent: {'check_data': [{'check_string': 'pass'}, {'check_string': 'pass'}, {'check_string': 'pass'}, {'check_string': 'fail'}, {'check_string': 'fail'}], 'check_name': 'check_string', 'check_value': 'pass'}
+
+Expected: valid True, count 3, percentage 60.0.
+
+Got: Input valid. Count: 3. Percentage: 60.0%.
+
+Test 11: Terminate microservice
+
+Sent: {'end': True}
+
+Expected: The microservice terminates successfully.
+
+Got: Program ended.
+
+Final output: Test concluded.
+
+WHAT TO CHECK
+
+All 11 test scenarios behave as expected.
+
+All eight invalid input tests return their corresponding error messages without crashing the microservice.
+
+Both valid input tests return a count of 3 and a percentage of 60.0%.
+
+Valid responses contain valid: True and error_msg: None.
+
+Invalid responses contain valid: False, count: None, and percentage: None.
+
+The microservice remains operational after receiving invalid input.
+
+The microservice successfully terminates after receiving the end request.
+
+Tests 9 and 10 demonstrate the functionality represented in the UML sequence diagram: sending data, validating input, counting matching objects, and returning the count and percentage.
+
+NOTE: The test client does not measure response times, so performance requirements cannot be verified using the existing test output.
