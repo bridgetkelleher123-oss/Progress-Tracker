@@ -1,6 +1,5 @@
 """Example client, showing results of input, demonstrating all errors and valid input results."""
 
-import multiprocessing as mp
 import subprocess as sp
 import json
 import zmq
