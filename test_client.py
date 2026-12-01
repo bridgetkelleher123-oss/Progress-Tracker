@@ -2,7 +2,6 @@
 
 import multiprocessing as mp
 import subprocess as sp
-import json
 import zmq
 from pprint import pprint
 import sys
@@ -64,10 +63,8 @@ socket.connect("tcp://localhost:5353")
 #Create function to display output
 def show_validity (display_dict: dict):
     """Send dict to tracker, print results of output."""
-    in_json = json.dumps(display_dict)
-    socket.send_json(in_json)
-    output_json = socket.recv_json()
-    output_dict = json.loads(output_json)
+    socket.send_json(display_dict)
+    output_dict = socket.recv_json()
     if output_dict["valid"]:
         print(f"Input valid. Count: {output_dict["count"]}. Percentage: {output_dict["percentage"]}%.")
     else:
@@ -239,3 +236,4 @@ show_validity(in_dict)
 
 pt.wait()
 print("Test concluded.")
+
