@@ -17,7 +17,6 @@
     - float 'percentage': null when valid is false
     - string 'error_msg': null when valid is true"""
 
-import json
 import zmq
 
 def get_count(check_list: list[dict], check_name: str, check_value) -> dict["valid":bool,
@@ -80,8 +79,7 @@ while stay_alive:
                     "percentage":float,
                     "error_msg":str] = {}
     # get input
-    input_msg = socket.recv_json()
-    in_dict:dict = json.loads(input_msg)
+    in_dict: dict = socket.recv_json()
     # Check if time to end
     if "end" in in_dict:
         stay_alive = False
@@ -117,7 +115,10 @@ while stay_alive:
                 }
     else:
         #Get output
-        out_dict = get_count(in_dict["check_data"], in_dict["check_name"], in_dict["check_value"])
+        out_dict = get_count(
+            in_dict["check_data"], 
+            in_dict["check_name"], 
+            in_dict["check_value"]
+        )
     #send back output
-    out_json = json.dumps(out_dict)
-    socket.send_json(out_json)
+    socket.send_json(out_dict)
